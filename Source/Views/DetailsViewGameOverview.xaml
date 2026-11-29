@@ -20,6 +20,7 @@
                         <Grid Grid.RowSpan="2">
                             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Grid.Row="0"
                                       Style="{DynamicResource DetailsScrollViewer}"
+                                      pbeh:FocusBahaviors.BlockBringIntoViewRequest="True"
                                       d:DesignWidth="1280"
                                       d:DesignHeight="1280"
                                       d:DataContext="{x:Static DesignMainViewModel.DesignSelectedGameDetailsIntance}"
@@ -2568,7 +2569,8 @@
                                                             </Grid>
                                                         </Grid>
                                                     </Grid>
-                                                    <TabControl x:Name="DuneOverviewTabs" Style="{DynamicResource DuneOverviewTabControl}">
+                                                    <TabControl x:Name="DuneOverviewTabs" Style="{DynamicResource DuneOverviewTabControl}"
+                                                                pbeh:FocusBahaviors.BlockBringIntoViewRequest="True">
                                                         <TabItem x:Name="DescriptionTab" Header="{DynamicResource LOCOverviewLabel}" FontSize="{DynamicResource FontSize}" FontFamily="{DynamicResource FontFamily}"></TabItem>
                                                         <TabItem Header="{DynamicResource LOCDuneRelatedGames}" Tag="{DynamicResource DuneShowRelations}" x:Name="DuneRelationsTab" FontSize="{DynamicResource FontSize}" FontFamily="{DynamicResource FontFamily}">
                                                             <TabItem.Style>

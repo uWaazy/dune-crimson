@@ -10,7 +10,6 @@
                     <Grid Height="32">
                         <Border x:Name="HoverBg" BorderThickness="1" CornerRadius="{DynamicResource DuneInputCornerRadius}"
                                 Background="{DynamicResource DuneInputFillBrush}" BorderBrush="{DynamicResource DuneInputBorderBrush}" />
-                        <Border x:Name="DuneBottomStroke" Height="1" Margin="4,0,4,0" VerticalAlignment="Bottom" Background="{DynamicResource DuneInputBottomBrush}" />
                         <TextBox x:Name="PART_TextInpuText" Style="{DynamicResource SearchSmallTextBox}"
                                  VerticalContentAlignment="Center" Margin="8,0,32,0" Background="Transparent" Padding="0"/>
                         <ContentControl x:Name="PART_SeachIcon" ContentTemplate="{DynamicResource SearchTextIconTemplate}"
@@ -26,8 +25,7 @@
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
                             <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource DuneInputPressedBrush}" />
-                            <Setter TargetName="DuneBottomStroke" Property="Background" Value="{DynamicResource AccentBrush}" />
-                            <Setter TargetName="DuneBottomStroke" Property="Height" Value="2" />
+                            <Setter TargetName="HoverBg" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
