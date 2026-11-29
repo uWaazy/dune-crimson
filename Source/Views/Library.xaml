@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     mc:Ignorable="d">
 
     <Style TargetType="{x:Type Library}">
@@ -18,10 +19,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
-                        <!-- Keep Playnite's background part in Library so native image,
-                             blur and transition bindings remain intact. The zero-sized
-                             canvas lets it draw behind the adjacent sidebar without
-                             changing the library's measured size. -->
+                        <!-- Native WPF full-window blurred game background (zero external plugin required). -->
                         <Canvas x:Name="DuneWindowBackgroundAnchor" Grid.RowSpan="2" Width="0" Height="0"
                                 HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False">
                             <FadeImage x:Name="PART_ImageBackground" HorizontalAlignment="Center" VerticalAlignment="Top"
@@ -38,33 +36,26 @@
                                         <Binding Path="ActualHeight" RelativeSource="{RelativeSource TemplatedParent}" />
                                     </PriorityBinding>
                                 </FadeImage.Height>
-
-                                <FadeImage.ImageOpacityMask>
-                                    <RadialGradientBrush GradientOrigin="0.5,0" Center="0.5,0" RadiusX="1" RadiusY="0.7">
-                                        <RadialGradientBrush.GradientStops>
-                                            <GradientStop Color="#CC000000" Offset="0.4" />
-                                            <GradientStop Color="#99000000" Offset="1" />
-                                        </RadialGradientBrush.GradientStops>
-                                    </RadialGradientBrush>
-                                </FadeImage.ImageOpacityMask>
+                                <FadeImage.Effect>
+                                    <BlurEffect Radius="{DynamicResource DuneWindowBlurRadius}" RenderingBias="Performance" />
+                                </FadeImage.Effect>
                             </FadeImage>
-                            <!-- Keep native background available until the new surface is ready. -->
-                            <ContentControl x:Name="DuneMaterialBackground" IsHitTestVisible="False"
-                                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
-                                            Width="{Binding ActualWidth, ElementName=PART_ImageBackground}"
-                                            Height="{Binding ActualHeight, ElementName=PART_ImageBackground}"
-                                            Canvas.Left="{Binding Path=(Canvas.Left), ElementName=PART_ImageBackground}"
-                                            Canvas.Right="{Binding Path=(Canvas.Right), ElementName=PART_ImageBackground}"
-                                            Canvas.Top="{Binding Path=(Canvas.Top), ElementName=PART_ImageBackground}"
-                                            Canvas.Bottom="{Binding Path=(Canvas.Bottom), ElementName=PART_ImageBackground}"
-                                            Tag="{DynamicResource DuneMaterialsEnabled}"
-                                            Content="{Binding RelativeSource={RelativeSource Self}, Converter={PluginConverter Plugin=DuneMaterials, Converter=MaterialElementConverter}, ConverterParameter=Background, FallbackValue={x:Null}}" />
+                            <!-- Translucent theme veil over the blurred artwork, adapting to Light/Dark mode. -->
+                            <Border x:Name="DuneBackdropVeil" IsHitTestVisible="False"
+                                    Opacity="{DynamicResource DuneWindowBackdropOpacity}"
+                                    Width="{Binding ActualWidth, ElementName=PART_ImageBackground}"
+                                    Height="{Binding ActualHeight, ElementName=PART_ImageBackground}"
+                                    Canvas.Left="{Binding Path=(Canvas.Left), ElementName=PART_ImageBackground}"
+                                    Canvas.Right="{Binding Path=(Canvas.Right), ElementName=PART_ImageBackground}"
+                                    Canvas.Top="{Binding Path=(Canvas.Top), ElementName=PART_ImageBackground}"
+                                    Canvas.Bottom="{Binding Path=(Canvas.Bottom), ElementName=PART_ImageBackground}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{DynamicResource WindowBackgroundBrush}" />
+                                    </Style>
+                                </Border.Style>
+                            </Border>
                         </Canvas>
-
-                        <ContentControl Width="0" Height="0" IsHitTestVisible="False"
-                                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=MainWindow}}"
-                                        Tag="{Binding ElementName=PART_ImageBackground}"
-                                        Content="{Binding RelativeSource={RelativeSource Self}, Converter={PluginConverter Plugin=DuneMaterials, Converter=MaterialElementConverter}, ConverterParameter=Source, FallbackValue={x:Null}}" />
 
                         <DockPanel Grid.Row="1">
                             <FilterPanel x:Name="PART_FilterPanel"

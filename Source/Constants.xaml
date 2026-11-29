@@ -10,11 +10,9 @@
 
     <!--ThemeModifier Options-->
         <!--
-        One Fluent Dim palette, shared by theme controls and extensions.
-        ThemeDarkStyle remains a compatibility flag only; no theme template
-        switches palettes or uses Tag to carry a color-mode setting.
+        Blur and translucent glass surfaces are 100% native WPF (no external material plugin required).
+        Color variants (Dark, Light, GTA 6 Vice) are built as separate themes via tools/Apply-Palette.ps1.
         -->
-        <sys:Boolean x:Key="ThemeDarkStyle">True</sys:Boolean>
         <sys:Boolean x:Key="DetailsViewAllowUseOfLogos">True</sys:Boolean>
         <sys:Boolean x:Key="GridViewAllowUseOfLogos">True</sys:Boolean>
 
@@ -28,12 +26,14 @@
         <sys:Double x:Key="DuneGridLogoMaxHeight">72</sys:Double>
         <sys:Double x:Key="GameActionButtonWidth">320</sys:Double>
         <sys:Boolean x:Key="DuneCompactLayout">False</sys:Boolean>
-        <sys:Double x:Key="DuneHeroBlurRadius">120</sys:Double>
+        <sys:Double x:Key="DuneWindowBlurRadius">48</sys:Double>
+        <sys:Double x:Key="DuneWindowBackdropOpacity">0.76</sys:Double>
+        <sys:Double x:Key="DuneHeroBlurRadius">72</sys:Double>
         <sys:Boolean x:Key="DuneAdvancedMaterialsEnabled">False</sys:Boolean>
-        <sys:Boolean x:Key="DuneMaterialsEnabled">True</sys:Boolean>
+        <sys:Boolean x:Key="DuneMaterialsEnabled">False</sys:Boolean>
         <sys:Boolean x:Key="DuneMaterialPilotEnabled">False</sys:Boolean>
         <sys:Double x:Key="DuneMaterialBlurRadius">32</sys:Double>
-        <sys:Double x:Key="DuneHeroShadeOpacity">0.6</sys:Double>
+        <sys:Double x:Key="DuneHeroShadeOpacity">0.55</sys:Double>
         <sys:Double x:Key="DuneGridHeroDesignHeight">900</sys:Double>
         <sys:Boolean x:Key="DuneReduceCoverMotion">False</sys:Boolean>
         <sys:Boolean x:Key="DuneShowHeroFallbackTitle">True</sys:Boolean>
@@ -54,6 +54,12 @@
         <sys:Boolean x:Key="DuneShowAchievementsCard">True</sys:Boolean>
         <sys:Boolean x:Key="DuneSummaryDetailed">False</sys:Boolean>
         <sys:Boolean x:Key="DuneShowLatestAchievement">True</sys:Boolean>
+        <!-- SuccessStory panel above the game details (Details and Grid views). -->
+        <sys:Boolean x:Key="DuneShowSuccessStoryPanel">True</sys:Boolean>
+        <sys:Double x:Key="DuneSuccessStoryPanelMaxHeight">320</sys:Double>
+        <!-- Sync panel: state of YGP Playtime Sync and Backloggd Sync for the selected game. -->
+        <sys:Boolean x:Key="DuneShowSyncPanel">True</sys:Boolean>
+        <sys:Boolean x:Key="DuneSyncCompact">True</sys:Boolean>
         <sys:Boolean x:Key="DuneShowLanguagesSummary">True</sys:Boolean>
         <sys:Boolean x:Key="DuneShowLanguagesTab">True</sys:Boolean>
         <sys:Boolean x:Key="DuneShowDlcTab">True</sys:Boolean>
@@ -96,29 +102,29 @@
         <Visibility x:Key="GridViewGameCoverShowPlayedTime">Visible</Visibility>
 
     <!--Fluent Dim semantic palette. Opaque surfaces are distinct from overlays.-->
-        <Color x:Key="WindowSurfaceColor">#282D35</Color>
-        <Color x:Key="CardSurfaceColor">#303640</Color>
-        <Color x:Key="PopupSurfaceColor">#383F4A</Color>
-        <Color x:Key="HoverSurfaceColor">#414957</Color>
-        <Color x:Key="SurfaceBorderColor">#505A69</Color>
-        <Color x:Key="PrimaryTextColor">#E7EAF0</Color>
-        <Color x:Key="SecondaryTextColor">#B5BDC9</Color>
-        <Color x:Key="MutedTextColor">#9EA8B7</Color>
+        <Color x:Key="WindowSurfaceColor">#0B0D12</Color>
+        <Color x:Key="CardSurfaceColor">#141821</Color>
+        <Color x:Key="PopupSurfaceColor">#1A1F2B</Color>
+        <Color x:Key="HoverSurfaceColor">#232A38</Color>
+        <Color x:Key="SurfaceBorderColor">#2A3142</Color>
+        <Color x:Key="PrimaryTextColor">#F3F4F6</Color>
+        <Color x:Key="SecondaryTextColor">#A0A4B8</Color>
+        <Color x:Key="MutedTextColor">#7B7E8F</Color>
         <SolidColorBrush x:Key="CardSurfaceBrush" Color="{DynamicResource CardSurfaceColor}" />
         <!-- Neutral tint restrains bright artwork; the faint sheen preserves depth. -->
         <LinearGradientBrush x:Key="DuneCardSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#403D4148" Offset="0" />
-            <GradientStop Color="#40272A30" Offset="1" />
+            <GradientStop Color="#661A1F2B" Offset="0" />
+            <GradientStop Color="#660B0D12" Offset="1" />
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="DuneCardHoverBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#484A4E55" Offset="0" />
-            <GradientStop Color="#4834383E" Offset="1" />
+            <GradientStop Color="#802A3142" Offset="0" />
+            <GradientStop Color="#80141821" Offset="1" />
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="DuneSurfaceEdgeBrush" StartPoint="0,0" EndPoint="0,1">
             <GradientStop Color="#20FFFFFF" Offset="0" />
             <GradientStop Color="#08FFFFFF" Offset="1" />
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="DuneActionUnderlayBrush" Color="#8020242B" />
+        <SolidColorBrush x:Key="DuneActionUnderlayBrush" Color="#800B0D12" />
         <LinearGradientBrush x:Key="DunePlayTintBrush" StartPoint="0,0" EndPoint="0,1" Opacity="0.32">
             <GradientStop Color="{DynamicResource AccentSelectedColor}" Offset="0" />
             <GradientStop Color="{DynamicResource AccentIdleColor}" Offset="1" />
@@ -132,10 +138,96 @@
             <GradientStop Color="#A6383E46" Offset="1" />
         </LinearGradientBrush>
         <SolidColorBrush x:Key="DuneActionPressedBrush" Color="#A6242830" />
+        <SolidColorBrush x:Key="DuneActionForegroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="FavoriteActiveBrush" Color="#FACC15" />
         <SolidColorBrush x:Key="DuneSidebarBackgroundBrush" Color="{DynamicResource WindowSurfaceColor}" Opacity="0.55" />
         <SolidColorBrush x:Key="ControlOverlayBrush" Color="#FFFFFF" />
         <SolidColorBrush x:Key="ControlShadeBrush" Color="#000000" />
         <SolidColorBrush x:Key="ControlTrackBrush" Color="#29FFFFFF" />
+
+    <!--Frosted Light palette (active when ThemeDarkStyle = False)-->
+        <Color x:Key="LightWindowSurfaceColor">#F2F4F8</Color>
+        <Color x:Key="LightCardSurfaceColor">#CCFFFFFF</Color>
+        <Color x:Key="LightPopupSurfaceColor">#F5FFFFFF</Color>
+        <Color x:Key="LightHoverSurfaceColor">#E8ECF4</Color>
+        <Color x:Key="LightSurfaceBorderColor">#1F0F172A</Color>
+        <Color x:Key="LightPrimaryTextColor">#111827</Color>
+        <Color x:Key="LightSecondaryTextColor">#4B5563</Color>
+        <Color x:Key="LightMutedTextColor">#6B7280</Color>
+
+        <SolidColorBrush x:Key="LightWindowSurfaceBrush" Color="{DynamicResource LightWindowSurfaceColor}" />
+        <SolidColorBrush x:Key="LightPrimaryTextBrush" Color="{DynamicResource LightPrimaryTextColor}" />
+        <SolidColorBrush x:Key="LightSecondaryTextBrush" Color="{DynamicResource LightSecondaryTextColor}" />
+        <SolidColorBrush x:Key="LightMutedTextBrush" Color="{DynamicResource LightMutedTextColor}" />
+        <SolidColorBrush x:Key="LightOverlayBrush" Color="#0F172A" />
+        <SolidColorBrush x:Key="LightSidebarBackgroundBrush" Color="#B8FFFFFF" />
+        <SolidColorBrush x:Key="LightPopupBackgroundBrush" Color="{DynamicResource LightPopupSurfaceColor}" />
+        <SolidColorBrush x:Key="LightSurfaceBorderBrush" Color="{DynamicResource LightSurfaceBorderColor}" />
+        <SolidColorBrush x:Key="LightInputFillBrush" Color="#B8FFFFFF" />
+        <SolidColorBrush x:Key="LightInputHoverBrush" Color="#E0FFFFFF" />
+        <SolidColorBrush x:Key="LightInputPressedBrush" Color="#F5FFFFFF" />
+        <SolidColorBrush x:Key="LightInputBorderBrush" Color="#240F172A" />
+        <SolidColorBrush x:Key="LightInputBottomBrush" Color="#330F172A" />
+        <SolidColorBrush x:Key="LightTopPanelPillBrush" Color="#C8FFFFFF" />
+        <SolidColorBrush x:Key="LightActionSurfaceBrush" Color="#EF4444" />
+        <SolidColorBrush x:Key="LightActionHoverBrush" Color="#F87171" />
+        <SolidColorBrush x:Key="LightActionPressedBrush" Color="#DC2626" />
+        <SolidColorBrush x:Key="DarkTopPanelPillBrush" Color="#4D1A1F2B" />
+        <LinearGradientBrush x:Key="LightCardSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#D6FFFFFF" Offset="0" />
+            <GradientStop Color="#B8F8FAFC" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="LightCardHoverBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#EBFFFFFF" Offset="0" />
+            <GradientStop Color="#D6F1F5F9" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="LightSurfaceEdgeBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#40FFFFFF" Offset="0" />
+            <GradientStop Color="#1F0F172A" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="SyncSuccessBrush" Color="#16A34A" />
+        <SolidColorBrush x:Key="SyncSuccessBgBrush" Color="#2416A34A" />
+        <SolidColorBrush x:Key="SyncNeutralBgBrush" Color="#1A6B7280" />
+
+    <!--GTA 6 Vice palette (active when ThemeViceStyle = True, overrides Light/Dark)-->
+        <Color x:Key="VicePrimaryTextColor">#FFFFFF</Color>
+        <Color x:Key="ViceSecondaryTextColor">#D8C8F0</Color>
+        <Color x:Key="ViceAccentIdleColor">#E9358E</Color>
+        <Color x:Key="ViceAccentSelectedColor">#FF5CA8</Color>
+        <Color x:Key="ViceSunsetOrangeColor">#FF8C3B</Color>
+        <SolidColorBrush x:Key="VicePrimaryTextBrush" Color="{DynamicResource VicePrimaryTextColor}" />
+        <SolidColorBrush x:Key="ViceSecondaryTextBrush" Color="{DynamicResource ViceSecondaryTextColor}" />
+        <SolidColorBrush x:Key="ViceAccentBrush" Color="{DynamicResource ViceAccentIdleColor}" />
+        <SolidColorBrush x:Key="ViceHoverOverlayBrush" Color="{DynamicResource ViceAccentIdleColor}" />
+        <SolidColorBrush x:Key="VicePopupBackgroundBrush" Color="#F51A0B2E" />
+        <SolidColorBrush x:Key="ViceSurfaceBorderBrush" Color="#4DC084FC" />
+        <SolidColorBrush x:Key="ViceTopPanelPillBrush" Color="#73261042" />
+        <SolidColorBrush x:Key="ViceInputFillBrush" Color="#4D261042" />
+        <SolidColorBrush x:Key="ViceInputHoverBrush" Color="#733A175E" />
+        <SolidColorBrush x:Key="ViceInputBorderBrush" Color="#4DC084FC" />
+        <SolidColorBrush x:Key="ViceInputBottomBrush" Color="#99E9358E" />
+        <LinearGradientBrush x:Key="ViceWindowSurfaceBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#271248" Offset="0" />
+            <GradientStop Color="#48184C" Offset="0.42" />
+            <GradientStop Color="#722739" Offset="0.76" />
+            <GradientStop Color="#9B411E" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ViceSidebarBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#D9240B47" Offset="0" />
+            <GradientStop Color="#D94B126B" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ViceCardSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8C24113D" Offset="0" />
+            <GradientStop Color="#8C160926" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ViceCardHoverBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#A638185C" Offset="0" />
+            <GradientStop Color="#A6260F42" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ViceSurfaceEdgeBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#40D8B4FE" Offset="0" />
+            <GradientStop Color="#1CFF8C3B" Offset="1" />
+        </LinearGradientBrush>
 
     <!--Public theme resources: always usable directly by extension controls.-->
         <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{DynamicResource WindowSurfaceColor}" />
@@ -239,8 +331,8 @@
     <Color x:Key="HoverColor">#414957</Color>
     <Color x:Key="GlyphColor">#E7EAF0</Color>
     <Color x:Key="HighlightGlyphColor">#59B5EF</Color>
-    <Color x:Key="AccentIdleColor">#59B5EF</Color>
-    <Color x:Key="AccentSelectedColor">#78C5F5</Color>
+    <Color x:Key="AccentIdleColor">#EF4444</Color>
+    <Color x:Key="AccentSelectedColor">#F87171</Color>
 
     <Color x:Key="BackgroundToneColor">#383F4A</Color>
     <Color x:Key="GridItemBackgroundColor">#303640</Color>
@@ -311,7 +403,7 @@
 
     <SolidColorBrush x:Key="AccentIdleBrush" Color="{DynamicResource AccentIdleColor}" />
     <SolidColorBrush x:Key="AccentHoverBrush" Color="{DynamicResource AccentSelectedColor}" />
-    <SolidColorBrush x:Key="AccentDisabledBrush" Color="#024DA3" />
+    <SolidColorBrush x:Key="AccentDisabledBrush" Color="#7F1D1D" />
 
     <SolidColorBrush x:Key="TooltipBackgroundBrush" Color="{DynamicResource PopupSurfaceColor}" Opacity="0.98" />
     <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="{DynamicResource CardSurfaceColor}" />

@@ -4,6 +4,7 @@
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     mc:Ignorable="d">
 
     <Style TargetType="{x:Type DetailsViewGameOverview}">
@@ -402,8 +403,8 @@
                                         </Grid.Resources>
                                         <Grid.Style>
                                             <Style TargetType="Grid">
-                                                <Setter Property="Grid.ColumnSpan" Value="2" />
-                                                <Setter Property="Margin" Value="{DynamicResource DuneSummaryGridMargin}" />
+                                                <Setter Property="Grid.ColumnSpan" Value="1" />
+                                                <Setter Property="Margin" Value="0" />
                                                 <Style.Triggers>
                                                     <MultiDataTrigger>
                                                         <MultiDataTrigger.Conditions>
@@ -1268,6 +1269,528 @@
                                             </Style>
                                         </StackPanel.Style>
 
+                                        <!--SuccessStory Achievements Panel: unlocked first (newest unlock first), then locked by global rarity (rarest first). Requires "Enable custom theme integration" in SuccessStory settings.-->
+                                        <Grid x:Name="DuneSuccessStoryPanel" ClipToBounds="True" VerticalAlignment="Top" Margin="{DynamicResource DuneSectionBottomMargin}" Tag="{PluginSettings Plugin=SuccessStory, Path=ListAchievements}">
+                                            <Grid.Resources>
+                                                <!-- Bridge plugin data through the visual root, as the DLC list does: direct PluginSettings expressions on template resources are not shareable. -->
+                                                <CollectionViewSource x:Key="DuneSuccessStoryAchievements" Source="{Binding Tag, ElementName=DuneSuccessStoryPanel}">
+                                                    <CollectionViewSource.SortDescriptions>
+                                                        <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="IsUnlock" Direction="Descending" />
+                                                        <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="DateUnlocked" Direction="Descending" />
+                                                        <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="Percent" Direction="Ascending" />
+                                                    </CollectionViewSource.SortDescriptions>
+                                                </CollectionViewSource>
+                                            </Grid.Resources>
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{PluginSettings Plugin=SuccessStory, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{Binding Tag, ElementName=DuneShowSuccessStoryPanelPreference}" Value="True" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsChecked, ElementName=DuneSuccessStoryToggle}" Value="False" />
+                                                                <Condition Binding="{Binding Visibility, ElementName=DunePlayTimeCard}" Value="Visible" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Height" Value="{Binding ActualHeight, ElementName=DunePlayTimeCard}" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
+                                            <Border x:Name="DuneShowSuccessStoryPanelPreference" Height="0" Visibility="Collapsed" Tag="{DynamicResource DuneShowSuccessStoryPanel}" IsHitTestVisible="False" VerticalAlignment="Top" />
+                                            <Border CornerRadius="{DynamicResource ControlCornerRadiusLarge}" Style="{DynamicResource DuneContentCardBorder}" />
+                                            <StackPanel>
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel">
+                                                        <Setter Property="Margin" Value="20,16,20,16" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsChecked, ElementName=DuneSuccessStoryToggle}" Value="False">
+                                                                <Setter Property="Margin" Value="20,8,20,8" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
+                                                <Grid x:Name="DuneSuccessStoryHeading">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="&#xF272;" Style="{StaticResource DuneSummaryHeadingIcon}" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" />
+                                                    <TextBlock Grid.Column="1" Text="{DynamicResource LOCDuneAchievements}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+                                                        <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}" FontWeight="SemiBold" />
+                                                        <TextBlock Text=" / " Foreground="{DynamicResource TextBrushDarker}" />
+                                                        <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue='-'}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                        <TextBlock Text="  &#x00B7;  " Foreground="{DynamicResource TextBrushDarker}" />
+                                                        <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Percent, FallbackValue='0'}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                                        <TextBlock Text="%" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                    <ToggleButton x:Name="DuneSuccessStoryToggle"
+                                                                  Grid.Column="3"
+                                                                  Margin="10,0,0,0"
+                                                                  VerticalAlignment="Center"
+                                                                  Cursor="Hand"
+                                                                  Background="Transparent"
+                                                                  BorderThickness="0"
+                                                                  Focusable="False"
+                                                                  IsChecked="False">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border x:Name="BtnBorder" Background="Transparent" CornerRadius="4" Padding="6,4,6,4" SnapsToDevicePixels="True">
+                                                                    <TextBlock Style="{StaticResource DuneSummaryChevron}"
+                                                                               Tag="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="BtnBorder" Property="Background" Value="{DynamicResource ControlOverlayBrush}" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                    </ToggleButton>
+                                                    <ContentControl x:Name="SuccessStory_PluginButton" Grid.Column="0" Grid.ColumnSpan="2" Panel.ZIndex="10" Opacity="0.01" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ToolTip="{DynamicResource LOCDuneOpenPlugin}" />
+                                                </Grid>
+                                                <ProgressBar Style="{StaticResource DuneSummaryProgress}" Height="4" Margin="0,8,0,0" Minimum="0" Maximum="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue=1}" Value="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue=0}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource ControlBackgroundBrush}" IsHitTestVisible="False" />
+                                                <ItemsControl x:Name="DuneSuccessStoryList" Margin="0,8,0,0" ClipToBounds="True" ItemsSource="{Binding Source={StaticResource DuneSuccessStoryAchievements}}" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
+                                                    <ItemsControl.Style>
+                                                        <Style TargetType="ItemsControl">
+                                                            <Setter Property="MaxHeight" Value="40" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsChecked, ElementName=DuneSuccessStoryToggle}" Value="True">
+                                                                    <Setter Property="MaxHeight" Value="{DynamicResource DuneSuccessStoryPanelMaxHeight}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ItemsControl.Style>
+                                                    <ItemsControl.Template>
+                                                        <ControlTemplate TargetType="ItemsControl">
+                                                            <ScrollViewer Focusable="False" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                                <ItemsPresenter />
+                                                            </ScrollViewer>
+                                                        </ControlTemplate>
+                                                    </ItemsControl.Template>
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <VirtualizingStackPanel IsVirtualizing="True" VirtualizationMode="Recycling" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,0,8,8" ToolTip="{Binding Description}">
+                                                                <Grid.Style>
+                                                                    <Style TargetType="Grid">
+                                                                        <Setter Property="Opacity" Value="1" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsUnlock}" Value="False">
+                                                                                <Setter Property="Opacity" Value="0.55" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Grid.Style>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="40" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Border Width="40" Height="40" CornerRadius="4" Background="{DynamicResource ControlBackgroundBrush}">
+                                                                    <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="LowQuality">
+                                                                        <Image.Source>
+                                                                            <PriorityBinding>
+                                                                                <Binding Path="Icon" />
+                                                                                <Binding Path="UrlUnlocked" />
+                                                                            </PriorityBinding>
+                                                                        </Image.Source>
+                                                                    </Image>
+                                                                </Border>
+                                                                <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0" />
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                                    <TextBlock Text="{Binding Percent, StringFormat={}{0:0.#}%}" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource AccentBrush}" ToolTip="{DynamicResource LOCDuneAchievementRarity}" />
+                                                                    <TextBlock FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource TextBrushDarker}" Margin="0,2,0,0">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                                <Setter Property="Text" Value="{Binding DateUnlocked, StringFormat={}{0:d}}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsUnlock}" Value="False">
+                                                                                        <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding DateUnlocked}" Value="{x:Null}">
+                                                                                        <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Grid>
+                                        <!--Sync Panel: YGP Playtime Sync and Backloggd Sync state of the selected game, with an expandable details area. Hidden when neither plugin is installed/connected. Collapsed height matches the second row of summary cards.-->
+                                        <Grid x:Name="DuneSyncPanel" Margin="{DynamicResource DuneSectionBottomMargin}" ClipToBounds="True" VerticalAlignment="Top">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{Binding Tag, ElementName=DuneShowSyncPanelPreference}" Value="True" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{Binding Tag, ElementName=DuneShowSyncPanelPreference}" Value="True" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsChecked, ElementName=DuneSyncToggle}" Value="False" />
+                                                                <Condition Binding="{Binding Visibility, ElementName=DuneHowLongToBeatCard}" Value="Visible" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Height" Value="{Binding ActualHeight, ElementName=DuneHowLongToBeatCard}" />
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsChecked, ElementName=DuneSyncToggle}" Value="False" />
+                                                                <Condition Binding="{Binding Visibility, ElementName=DuneActivityCard}" Value="Visible" />
+                                                                <Condition Binding="{Binding Visibility, ElementName=DuneHowLongToBeatCard}" Value="Collapsed" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Height" Value="{Binding ActualHeight, ElementName=DuneActivityCard}" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
+                                            <Border x:Name="DuneShowSyncPanelPreference" Height="0" Visibility="Collapsed" Tag="{DynamicResource DuneShowSyncPanel}" IsHitTestVisible="False" VerticalAlignment="Top" />
+                                            <Border x:Name="DuneSyncCompactPreference" Height="0" Visibility="Collapsed" Tag="{DynamicResource DuneSyncCompact}" IsHitTestVisible="False" VerticalAlignment="Top" />
+                                            <Border CornerRadius="{DynamicResource ControlCornerRadiusLarge}" Style="{DynamicResource DuneContentCardBorder}" />
+                                            <StackPanel VerticalAlignment="Center">
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel">
+                                                        <Setter Property="Margin" Value="20,12,20,12" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DuneSyncCompactPreference}" Value="True">
+                                                                <Setter Property="Margin" Value="16,8,16,8" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="&#xE895;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                    <TextBlock Grid.Column="1" Text="{DynamicResource LOCDuneSync}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                    <ToggleButton x:Name="DuneSyncToggle" Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center" Cursor="Hand" Background="Transparent" BorderThickness="0" Focusable="False" IsChecked="False">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border x:Name="BtnBorder" Background="Transparent" CornerRadius="4" Padding="6,4,6,4" SnapsToDevicePixels="True">
+                                                                    <TextBlock Style="{StaticResource DuneSummaryChevron}" Tag="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="BtnBorder" Property="Background" Value="{DynamicResource ControlOverlayBrush}" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                    </ToggleButton>
+                                                </Grid>
+                                                <Grid Margin="0,6,0,0">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{PluginSettings Plugin=YgpSync, Path=HasData, FallbackValue=False}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="YGP" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncNeutralBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{PluginSettings Plugin=YgpSync, Path=Ignored, FallbackValue=False}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{DynamicResource LOCDuneSyncIgnored}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" />
+                                                        </Border>
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncSuccessBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=Synced, FallbackValue=False}" Value="True" />
+                                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=Ignored, FallbackValue=False}" Value="False" />
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Ellipse Width="6" Height="6" Fill="{DynamicResource SyncSuccessBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncDone}" FontSize="12" Foreground="{DynamicResource SyncSuccessBrush}" FontWeight="SemiBold" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncNeutralBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=Synced, FallbackValue=False}" Value="False" />
+                                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=Ignored, FallbackValue=False}" Value="False" />
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{DynamicResource LOCDuneSyncWaiting}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Margin="0,6,0,0">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{PluginSettings Plugin=BackloggdSync, Path=HasData, FallbackValue=False}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Backloggd" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncNeutralBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{PluginSettings Plugin=BackloggdSync, Path=Ignored, FallbackValue=False}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{DynamicResource LOCDuneSyncIgnored}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" />
+                                                        </Border>
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncSuccessBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=Linked, FallbackValue=False}" Value="True" />
+                                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=Ignored, FallbackValue=False}" Value="False" />
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Ellipse Width="6" Height="6" Fill="{DynamicResource SyncSuccessBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncLinked}" FontSize="12" Foreground="{DynamicResource SyncSuccessBrush}" FontWeight="SemiBold" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                        <Border CornerRadius="10" Padding="8,2" Background="{DynamicResource SyncNeutralBgBrush}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=Linked, FallbackValue=False}" Value="False" />
+                                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=Ignored, FallbackValue=False}" Value="False" />
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{DynamicResource LOCDuneSyncNotLinked}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" />
+                                                        </Border>
+                                                        <TextBlock Text="{PluginSettings Plugin=BackloggdSync, Path=PendingGame, FallbackValue=0}" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{PluginSettings Plugin=BackloggdSync, Path=PendingGame, FallbackValue=0}" Value="0">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{DynamicResource LOCDuneSyncQueue}" Foreground="{DynamicResource TextBrushDarker}" Margin="4,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{PluginSettings Plugin=BackloggdSync, Path=PendingGame, FallbackValue=0}" Value="0">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <StackPanel x:Name="DuneSyncDetails">
+                                                    <StackPanel.Style>
+                                                        <Style TargetType="StackPanel">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsChecked, ElementName=DuneSyncToggle}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </StackPanel.Style>
+                                                    <Border Height="1" Margin="0,12,0,0" Background="{DynamicResource SurfaceBorderBrush}" Opacity="0.6" />
+                                                    <Grid Margin="0,10,0,0">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{PluginSettings Plugin=YgpSync, Path=HasData, FallbackValue=False}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <StackPanel>
+                                                            <TextBlock Text="YGP" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                                        <Grid Margin="0,4,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncAccount}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=YgpSync, Path=Account, FallbackValue='-'}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                            <Grid Margin="0,4,0,0">
+                                                                <Grid.Style>
+                                                                    <Style TargetType="Grid">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                        <Style.Triggers>
+                                                                            <MultiDataTrigger>
+                                                                                <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=YgpSync, Path=Synced, FallbackValue=False}" Value="True" />
+                                                                                </MultiDataTrigger.Conditions>
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                            </MultiDataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Grid.Style>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncSentTime}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=YgpSync, Path=Hours, FallbackValue='-'}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                    <Grid Margin="0,10,0,0">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{PluginSettings Plugin=BackloggdSync, Path=HasData, FallbackValue=False}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <StackPanel>
+                                                            <TextBlock Text="Backloggd" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                                        <Grid Margin="0,4,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncAccount}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=BackloggdSync, Path=Account, FallbackValue='-'}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                            <Grid Margin="0,4,0,0">
+                                                                <Grid.Style>
+                                                                    <Style TargetType="Grid">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                        <Style.Triggers>
+                                                                            <MultiDataTrigger>
+                                                                                <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{PluginSettings Plugin=BackloggdSync, Path=Linked, FallbackValue=False}" Value="True" />
+                                                                                </MultiDataTrigger.Conditions>
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                            </MultiDataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Grid.Style>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncGameTitle}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=BackloggdSync, Path=Title, FallbackValue='-'}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                            <Grid Margin="0,4,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncQueueGame}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=BackloggdSync, Path=PendingGame, FallbackValue=0}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                            <Grid Margin="0,4,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="120" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{DynamicResource LOCDuneSyncQueueTotal}" Foreground="{DynamicResource TextBrushDarker}" />
+                                                                <TextBlock Grid.Column="1" Text="{PluginSettings Plugin=BackloggdSync, Path=PendingTotal, FallbackValue=0}" TextTrimming="CharacterEllipsis" />
+                                                            </Grid>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
                                         <!--Details Panel-->
                                         <StackPanel>
                                             <StackPanel.Resources>

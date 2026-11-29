@@ -90,8 +90,8 @@
         <Setter Property="Uid" Value="Dune.Material.Hero" />
         <Setter Property="Tag" Value="{DynamicResource DuneMaterialsEnabled}" />
         <Setter Property="Background" Value="{DynamicResource DuneActionSurfaceBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DuneSurfaceEdgeBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DuneActionForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="#40FFFFFF" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Width" Value="40" />
@@ -117,7 +117,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="FavoriteIcon" Property="Text" Value="&#xe735;" />
-                            <Setter TargetName="FavoriteIcon" Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="FavoriteIcon" Property="Foreground" Value="{DynamicResource FavoriteActiveBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

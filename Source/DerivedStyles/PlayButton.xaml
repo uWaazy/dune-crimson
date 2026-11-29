@@ -78,47 +78,31 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Paint the split action's material once, behind all native buttons. -->
+    <!-- Solid Crimson CTA behind the native Play + More split buttons for crisp contrast on any artwork. -->
     <Style x:Key="DunePlayActionUnderlay" TargetType="Border">
-        <Setter Property="Uid" Value="Dune.Material.Hero" />
-        <Setter Property="Tag" Value="{DynamicResource DuneMaterialsEnabled}" />
-        <Setter Property="Background">
-            <Setter.Value>
-                <PriorityBinding>
-                    <Binding RelativeSource="{RelativeSource Self}" Converter="{PluginConverter Plugin=DuneMaterials, Converter=MaterialBrushConverter}" ConverterParameter="Resource:DuneActionUnderlayBrush" />
-                    <Binding Path="Resources[DuneActionUnderlayBrush]" Source="{x:Static Application.Current}" />
-                </PriorityBinding>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource AccentIdleBrush}" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
     <Style x:Key="DunePlayActionSurface" TargetType="Border" BasedOn="{StaticResource DunePlayActionUnderlay}">
-        <Setter Property="Uid" Value="" />
-        <Setter Property="Background">
-            <Setter.Value>
-                <PriorityBinding>
-                    <Binding RelativeSource="{RelativeSource Self}" Converter="{PluginConverter Plugin=DuneMaterials, Converter=MaterialBrushConverter}" ConverterParameter="Resource:DunePlayTintBrush" />
-                    <Binding Path="Resources[DunePlayTintBrush]" Source="{x:Static Application.Current}" />
-                </PriorityBinding>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="BorderBrush" Value="{DynamicResource DuneSurfaceEdgeBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#33FFFFFF" />
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
     <Style x:Key="DetailPlayButton" TargetType="{x:Type Button}" BasedOn="{StaticResource BaseStyle}">
         <Setter Property="Height" Value="40" />
-        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="12,0,44,0" />
+        <Setter Property="Padding" Value="14,0,44,0" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="10">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           Margin="{TemplateBinding Padding}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
@@ -128,10 +112,10 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource DuneInputHoverBrush}" />
+                <Setter Property="Background" Value="#24FFFFFF" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-                <Setter Property="Background" Value="#20000000" />
+                <Setter Property="Background" Value="#26000000" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -142,15 +126,16 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSize}" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="0,8,8,0">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="0,10,10,0">
                         <Grid>
-                            <Border Width="1" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                    Background="{DynamicResource DuneInputBorderBrush}" />
+                            <Border Width="1" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    Background="#40FFFFFF" />
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
                         </Grid>

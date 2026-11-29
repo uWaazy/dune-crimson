@@ -1,13 +1,14 @@
 ThemeApiVersion: 2.10.0
-Id: DuneRev_aa8df0f9-9406-4ea6-a31a-3bd13853fd40
-Name: Dune Rev
-Author: hugsyf
+Id: DuneYGP_7d9ba911-0d5b-4958-9dbd-f7f44a456e00
+Name: Dune Crimson
+Author: "uWaazy (fork), hugsyf (Dune Rev), sakasakiking (Dune)"
 Version: 2.4.0
 Links:
 - Name: GitHub
-  Url: https://github.com/hugsyf/dune-rev
+  Url: https://github.com/uWaazy/dune-crimson
 - Name: Issues Tracker
-  Url: https://github.com/hugsyf/dune-rev/issues
+  Url: https://github.com/uWaazy/dune-crimson/issues
+- Name: Dune Rev (upstream)
+  Url: https://github.com/hugsyf/dune-rev
 - Name: Original Dune theme
   Url: https://github.com/sakasakiking/Dune
-

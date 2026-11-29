@@ -1,0 +1,80 @@
+Constants:
+    - "Cores (padrão: paleta do Your Game Profile)"
+    - GlyphBrush: 'Cor dos ícones — cor usada nos ícones e símbolos do tema'
+    - WindowSurfaceColor: 'Fundo da janela — cor base de toda a janela (padrão: #0B0D12)'
+    - CardSurfaceColor: 'Fundo de cartões e controles — cor de cartões, campos de texto e botões (padrão: #141821)'
+    - PopupSurfaceColor: 'Fundo de menus e avisos — cor de menus, dicas, notificações e busca (padrão: #1A1F2B)'
+    - SurfaceBorderColor: 'Borda das superfícies — cor das linhas finas em volta de cartões e controles (padrão: #2A3142)'
+
+    - "Aparência e Desfoque Nativo"
+    - DuneWindowBlurRadius(0,120): 'Desfoque do fundo da janela — intensidade do blur nativo na imagem do jogo em toda a janela, 0 = sem desfoque (padrão: 48)'
+    - DuneWindowBackdropOpacity(0.2,0.98): 'Opacidade do véu de fundo — quanto menor, mais a arte borrada do jogo aparece atrás dos cartões (padrão: 0,76)'
+
+    - "Layout global"
+    - TopPanelHeight(48,84): 'Altura da barra superior — em pixels (padrão: 60)'
+    - GameLogoMaxWidth(160,720): 'Largura máxima do logo (tela de detalhes) — em pixels. Só vale para jogos que têm logo (Extra Metadata Loader) (padrão: 480)'
+    - GameLogoMaxHeight(64,240): 'Altura máxima do logo (tela de detalhes) — em pixels (padrão: 120)'
+    - GameActionButtonWidth(240,480): 'Largura da linha de ações do jogo — área com os botões Jogar, Editar e Favoritar, em pixels (padrão: 320)'
+    - ShowIconTextOnLink: 'Links do jogo: mostrar nomes — exibe o nome ao lado do ícone de cada link (site oficial, wiki etc.). Desligado mostra só os ícones (padrão: ligado)'
+    - DuneCompactLayout: 'Usar layout compacto do Hero — versão mais baixa do topo da tela do jogo (banner, logo e botões) (padrão: desligado)'
+    - DuneHeroBlurRadius(0,120): 'Desfoque do fundo do Hero — intensidade do desfoque da imagem de fundo no topo. 0 = sem desfoque (padrão: 120)'
+    - DuneHeroShadeOpacity(0,1): 'Escurecimento da base do Hero — de 0 (nenhum) a 1 (máximo) na parte de baixo do topo, para o texto continuar legível (padrão: 0,6)'
+    - DuneGridHeroDesignHeight(600,1200): 'Altura do Hero na Grade — altura de referência do topo no modo Grade, na largura de referência, em pixels (padrão: 900)'
+    - DuneReduceCoverMotion: 'Reduzir animações das capas — diminui os efeitos animados das capas (bom para desempenho e conforto visual) (padrão: desligado)'
+    - DuneShowHeroFallbackTitle: 'Mostrar o título quando não houver logo — escreve o nome do jogo em texto se ele não tiver logo (padrão: ligado)'
+    - DuneShowThemeSettingsButton: 'Mostrar atalho das configurações do tema — botão que abre esta janela direto da tela do jogo (padrão: ligado)'
+
+    - "Layout da visão Detalhes"
+    - GameOverviewWidth(960,2560): 'Largura máxima do conteúdo — em pixels. Telas muito largas ficam com margens laterais (padrão: 1760)'
+    - GameDetailInfoWidth(240,480): 'Largura máxima da coluna de informações — a coluna da direita, onde ficam Conquistas e Detalhes, em pixels (padrão: 480)'
+    - DetailsViewAllowUseOfLogos: 'Usar logos dos jogos — mostra o logo no lugar do título (exige Extra Metadata Loader) (padrão: ligado)'
+
+    - "Layout da visão Grade"
+    - GridViewDetailsWidth(400,1200): 'Largura do painel de detalhes — em pixels. Os cartões de resumo quebram em mais linhas se o painel for estreito (padrão: 640)'
+    - DuneGridLogoMaxWidth(120,360): 'Largura máxima do logo — em pixels (padrão: 240)'
+    - DuneGridLogoMaxHeight(48,120): 'Altura máxima do logo — em pixels (padrão: 72)'
+    - GridViewAllowUseOfLogos: 'Usar logos dos jogos — mostra o logo no lugar do título (exige Extra Metadata Loader) (padrão: ligado)'
+
+    - "Resumos e conteúdo de extensões"
+    - DuneShowHowLongToBeatCard: 'Mostrar resumo do HowLongToBeat — cartão com o tempo estimado para zerar o jogo (padrão: ligado)'
+    - DuneShowActivityCard: 'Mostrar resumo de atividade — cartão do GameActivity com suas sessões e desempenho (padrão: ligado)'
+    - DuneShowRequirementsCard: 'Mostrar resumo de requisitos — cartão do SystemChecker que indica se seu PC atende ao mínimo ou recomendado (padrão: ligado)'
+    - DuneShowAchievementsCard: 'Mostrar resumo de conquistas (Playnite Achievements) — cartão de resumo do plugin Playnite Achievements. Não afeta o painel do SuccessStory, que é controlado pela opção abaixo (padrão: ligado)'
+    - DuneShowSuccessStoryPanel: 'Mostrar painel de conquistas do SuccessStory — lista na coluna da direita, acima de Detalhes: primeiro as desbloqueadas (as mais recentes no topo), depois as bloqueadas da mais rara para a mais comum. No SuccessStory, ative Aparência > Ativar integração com tema personalizado e reinicie o Playnite (padrão: ligado)'
+    - DuneSuccessStoryPanelMaxHeight(120,600): 'Altura máxima do painel do SuccessStory — em pixels. Se houver mais conquistas do que cabem, a lista rola dentro do painel (padrão: 320)'
+    - DuneShowSyncPanel: 'Mostrar painel de sincronização — mostra, na coluna da direita, se o jogo está sincronizado com o Your Gamer Profile (plugin YGP Playtime Sync) e vinculado ao Backloggd (plugin Backloggd Sync). Só aparece se o plugin estiver instalado e conectado (padrão: ligado)'
+    - DuneSyncCompact: 'Painel de sincronização compacto — visualização mais enxuta do cartão YGP / Backloggd (padrão: ligado)'
+    - DuneSummaryDetailed: 'Resumos detalhados — em painéis largos, os cartões mostram estimativas extras e atividade recente (padrão: desligado)'
+    - DuneShowLatestAchievement: 'Mostrar último desbloqueio nos detalhes expandidos — destaca a conquista mais recente no painel expandido do Playnite Achievements (padrão: ligado)'
+    - DuneShowLanguagesSummary: 'Mostrar resumo de idiomas — cartão do CheckLocalizations com os idiomas disponíveis (padrão: ligado)'
+    - DuneShowLanguagesTab: 'Ativar detalhes expansíveis de idiomas — permite abrir a tabela completa de idiomas (interface, áudio e legendas) (padrão: ligado)'
+    - DuneShowDlcTab: 'Ativar detalhes expansíveis de DLC — permite abrir a lista completa de DLCs (CheckDlc) (padrão: ligado)'
+    - DuneShowDlcSummary: 'Mostrar resumo de DLC — cartão do CheckDlc com quantas DLCs você possui (padrão: ligado)'
+    - DuneDlcPanelHeight(200,720): 'Altura padrão da lista de DLCs curtas — listas longas crescem até o limite do painel, em pixels (padrão: 360)'
+
+    - "Painéis de extensões"
+    - DuneShowStoreScreenshots: 'Mostrar capturas de tela da loja Steam — aba com a galeria de imagens oficiais da loja (padrão: ligado)'
+    - DuneShowPersonalScreenshots: 'Mostrar capturas de tela pessoais — aba com as capturas que você tirou (ScreenshotsVisualizer) (padrão: ligado)'
+    - DuneUseScreenshotGrid: 'Preferir a grade nativa de capturas — quando a grade estiver ativada nas opções do plugin de capturas, usa-a no lugar da galeria do tema (padrão: desligado)'
+    - DuneEnableRatingEditing: 'Editar nota pessoal com o ThemeExtras — permite mudar sua avaliação (estrelas) direto na tela do jogo (padrão: ligado)'
+    - DuneShowPlayNotes: 'Mostrar anotações (Play Notes) — aba para escrever e consultar anotações sobre o jogo (padrão: ligado)'
+    - DuneShowRelations: 'Mostrar jogos relacionados da biblioteca — mesma série e jogos parecidos que você já tem (padrão: ligado)'
+    - DuneRelationsPanelHeight(200,600): 'Altura máxima do painel de jogos relacionados — em pixels (padrão: 360)'
+    - DuneActivityPerformanceMinHeight(260,600): 'Altura mínima do gráfico de desempenho — gráfico do GameActivity, em pixels (padrão: 360)'
+    - FeatureIconsHeight(16,40): 'Altura dos ícones de recursos — ícones do Library Management (controle, multiplayer etc.), em pixels (padrão: 24)'
+    - DuneAchievementsPanelMaxHeight(300,900): 'Altura máxima dos painéis expandidos de plugins — limite do painel que abre ao clicar nos cartões de resumo (conquistas, atividade etc.), em pixels (padrão: 600)'
+    - ScreenshotsPanelHeight(300,1000): 'Altura do painel de capturas de tela — em pixels (padrão: 500)'
+
+    - "Capas na visão Grade"
+    - DuneGridShowUserScore: 'Capas: mostrar nota pessoal — exibe sua avaliação sobre a capa (padrão: desligado)'
+    - DuneGridShowCopySelector: 'Cartões: seletor de cópia para jogos duplicados — permite escolher a fonte quando o jogo existe em mais de uma loja (DuplicateHider) (padrão: ligado)'
+    - GridViewGameCoverShowPlatformBanner: 'Capas: mostrar faixa de plataforma ou fonte — faixa com o nome ou logo da plataforma/loja na capa (padrão: ligado)'
+    - GridViewGameCoverPreferSourceBanner: 'Capas: priorizar faixa da loja em jogos de PC — mostra Steam, Epic etc. em vez de PC (Windows) (padrão: ligado)'
+    - DuneManualGamesPreferPlatformBanner: 'Jogos manuais: priorizar faixa da plataforma — para jogos adicionados à mão no Playnite, mostra a plataforma em vez da fonte (padrão: ligado)'
+    - GridViewPlatformBannerHeight(20,64): 'Capas: altura da faixa de plataforma — em pixels (padrão: 32)'
+    - GridViewGameCoverShowFavorite: 'Capas: mostrar ícone de favorito — estrela nos jogos favoritos (padrão: ligado)'
+    - GridViewGameCoverUseRoundedCorners: 'Capas: usar cantos arredondados — deixa as pontas das capas arredondadas (padrão: ligado)'
+    - GridViewGameCoverShowShineAnimation: 'Capas: brilho ao passar o mouse — animação de brilho ao passar o cursor por cima (padrão: desligado)'
+    - GridViewGameCoverShowHighlightBorder: 'Capas: destacar a borda do jogo selecionado — contorno na capa do jogo escolhido (padrão: ligado)'
+    - GridViewGameCoverShowCompletionStatus: 'Capas: mostrar estado de conclusão — selo com o estado (Jogando, Concluído etc.) (padrão: visível)'
+    - GridViewGameCoverShowPlayedTime: 'Capas: mostrar tempo de jogo — horas jogadas na capa (padrão: visível)'

@@ -4,6 +4,7 @@
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
                     mc:Ignorable="d">
 
     <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource BaseStyle}">
@@ -88,7 +89,6 @@
                                 VerticalAlignment="Bottom" Background="{DynamicResource AccentBrush}" Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
-
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
                             <Setter Property="Visibility" Value="Visible" TargetName="SelectionIndicator" />
@@ -113,18 +113,23 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSize }"/>
         <Setter Property="Padding" Value="12,6,12,6" />
         <Setter Property="Template" Value="{DynamicResource DuneTabItemTemplate}" />
-
+        <!-- Prevent focus from triggering ScrollViewer BringIntoView downward jumps while keeping tabs clickable. -->
+        <Setter Property="pbeh:FocusBahaviors.BlockBringIntoViewRequest" Value="True" />
     </Style>
 
     <!-- Overview bodies stay in the overview template namescope. Only the headers
          belong to TabControl, so changing tabs cannot recreate addon controls. -->
     <Style x:Key="DuneOverviewTabControl" TargetType="TabControl" BasedOn="{StaticResource {x:Type TabControl}}">
         <Setter Property="SelectedIndex" Value="0" />
+        <Setter Property="pbeh:FocusBahaviors.BlockBringIntoViewRequest" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabControl">
-                    <!-- The preceding section already supplies the vertical gutter. -->
-                    <TabPanel IsItemsHost="True" Background="Transparent" KeyboardNavigation.TabNavigation="Local" />
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource PanelSeparatorBrush}" Padding="0,0,0,6">
+                        <TabPanel IsItemsHost="True" Background="Transparent"
+                                  pbeh:FocusBahaviors.BlockBringIntoViewRequest="True"
+                                  KeyboardNavigation.TabNavigation="Local" />
+                    </Border>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding SelectedItem.Visibility, RelativeSource={RelativeSource Self}}" Value="Collapsed">
                             <Setter Property="SelectedIndex" Value="0" />

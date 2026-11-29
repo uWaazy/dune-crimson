@@ -1,0 +1,80 @@
+Constants:
+    - "Colors (default: Your Game Profile palette)"
+    - GlyphBrush: 'Icon color — color used for icons and symbols in the theme'
+    - WindowSurfaceColor: 'Window background — base color of the whole window (default: #0B0D12)'
+    - CardSurfaceColor: 'Card and control background — color of cards, text fields and buttons (default: #141821)'
+    - PopupSurfaceColor: 'Menu and popup background — color of menus, tooltips, notifications and search (default: #1A1F2B)'
+    - SurfaceBorderColor: 'Surface border — color of thin lines around cards and controls (default: #2A3142)'
+
+    - "Appearance & Native Blur"
+    - DuneWindowBlurRadius(0,120): 'Window background blur — native blur strength over the whole game backdrop, 0 = sharp (default: 48)'
+    - DuneWindowBackdropOpacity(0.2,0.98): 'Window backdrop veil opacity — lower lets more blurred game art show through (default: 0.76)'
+
+    - "Global layout"
+    - TopPanelHeight(48,84): 'Top bar height — in pixels (default: 60)'
+    - GameLogoMaxWidth(160,720): 'Maximum logo width (details screen) — in pixels. Only for games that have a logo (Extra Metadata Loader) (default: 480)'
+    - GameLogoMaxHeight(64,240): 'Maximum logo height (details screen) — in pixels (default: 120)'
+    - GameActionButtonWidth(240,480): 'Game action row width — area with the Play, Edit and Favorite buttons, in pixels (default: 320)'
+    - ShowIconTextOnLink: 'Game links: show names — shows the name next to each link icon (official site, wiki, etc.). Off shows icons only (default: on)'
+    - DuneCompactLayout: 'Use compact Hero layout — shorter version of the top of the game screen (banner, logo and buttons) (default: off)'
+    - DuneHeroBlurRadius(0,120): 'Hero background blur — blur strength of the top background image. 0 = no blur (default: 120)'
+    - DuneHeroShadeOpacity(0,1): 'Hero bottom shade — from 0 (none) to 1 (maximum) at the bottom of the top area, to keep text readable (default: 0,6)'
+    - DuneGridHeroDesignHeight(600,1200): 'Hero height in Grid view — reference height of the top area in Grid view at the reference width, in pixels (default: 900)'
+    - DuneReduceCoverMotion: 'Reduce cover animations — lowers animated cover effects (good for performance and visual comfort) (default: off)'
+    - DuneShowHeroFallbackTitle: 'Show title when there is no logo — writes the game name as text when it has no logo (default: on)'
+    - DuneShowThemeSettingsButton: 'Show theme settings shortcut — button that opens this window straight from the game screen (default: on)'
+
+    - "Details view layout"
+    - GameOverviewWidth(960,2560): 'Maximum content width — in pixels. Very wide screens get side margins (default: 1760)'
+    - GameDetailInfoWidth(240,480): 'Maximum info column width — the right column with Achievements, Sync and Details, in pixels (default: 480)'
+    - DetailsViewAllowUseOfLogos: 'Use game logos — shows the logo instead of the title (requires Extra Metadata Loader) (default: on)'
+
+    - "Grid view layout"
+    - GridViewDetailsWidth(400,1200): 'Details pane width — in pixels. Summary cards wrap onto more rows when the pane is narrow (default: 640)'
+    - DuneGridLogoMaxWidth(120,360): 'Maximum logo width — in pixels (default: 240)'
+    - DuneGridLogoMaxHeight(48,120): 'Maximum logo height — in pixels (default: 72)'
+    - GridViewAllowUseOfLogos: 'Use game logos — shows the logo instead of the title (requires Extra Metadata Loader) (default: on)'
+
+    - "Summaries and extension content"
+    - DuneShowHowLongToBeatCard: 'Show HowLongToBeat summary — card with the estimated time to beat the game (default: on)'
+    - DuneShowActivityCard: 'Show activity summary — GameActivity card with your sessions and performance (default: on)'
+    - DuneShowRequirementsCard: 'Show requirements summary — SystemChecker card telling whether your PC meets the minimum or recommended specs (default: on)'
+    - DuneShowAchievementsCard: 'Show achievements summary (Playnite Achievements) — summary card of the Playnite Achievements plugin. Does not affect the SuccessStory panel, controlled by the option below (default: on)'
+    - DuneShowSuccessStoryPanel: 'Show SuccessStory achievements panel — list in the right column above Details: unlocked first (newest on top), then locked from rarest to most common. In SuccessStory enable Appearance > Enable custom theme integration, then restart Playnite (default: on)'
+    - DuneSuccessStoryPanelMaxHeight(120,600): 'SuccessStory panel maximum height — in pixels. If there are more achievements than fit, the list scrolls inside the panel (default: 320)'
+    - DuneShowSyncPanel: 'Show sync panel — shows in the right column whether the game is synced with Your Gamer Profile (YGP Playtime Sync plugin) and linked to Backloggd (Backloggd Sync plugin). Only appears if the plugin is installed and connected (default: on)'
+    - DuneSyncCompact: 'Compact sync panel — tighter padding for the YGP / Backloggd sync card (default: on)'
+    - DuneSummaryDetailed: 'Detailed summaries — on wide panes, cards show extra estimates and recent activity (default: off)'
+    - DuneShowLatestAchievement: 'Show latest unlock in expanded details — highlights the most recent achievement in the Playnite Achievements expanded panel (default: on)'
+    - DuneShowLanguagesSummary: 'Show languages summary — CheckLocalizations card with the available languages (default: on)'
+    - DuneShowLanguagesTab: 'Enable expandable language details — lets you open the full language table (interface, audio and subtitles) (default: on)'
+    - DuneShowDlcTab: 'Enable expandable DLC details — lets you open the full DLC list (CheckDlc) (default: on)'
+    - DuneShowDlcSummary: 'Show DLC summary — CheckDlc card showing how many DLCs you own (default: on)'
+    - DuneDlcPanelHeight(200,720): 'Default short DLC list height — long lists grow up to the panel limit, in pixels (default: 360)'
+
+    - "Extension panels"
+    - DuneShowStoreScreenshots: 'Show Steam store screenshots — tab with the official store image gallery (default: on)'
+    - DuneShowPersonalScreenshots: 'Show personal screenshots — tab with the screenshots you took (ScreenshotsVisualizer) (default: on)'
+    - DuneUseScreenshotGrid: 'Prefer the native screenshot grid — when the grid is enabled in the screenshots plugin options, use it instead of the theme gallery (default: off)'
+    - DuneEnableRatingEditing: 'Edit personal rating with ThemeExtras — lets you change your rating (stars) right on the game screen (default: on)'
+    - DuneShowPlayNotes: 'Show Play Notes — tab to write and read notes about the game (default: on)'
+    - DuneShowRelations: 'Show related games from your library — same series and similar games you already own (default: on)'
+    - DuneRelationsPanelHeight(200,600): 'Related games panel maximum height — in pixels (default: 360)'
+    - DuneActivityPerformanceMinHeight(260,600): 'Performance chart minimum height — GameActivity chart, in pixels (default: 360)'
+    - FeatureIconsHeight(16,40): 'Feature icon height — Library Management icons (controller, multiplayer, etc.), in pixels (default: 24)'
+    - DuneAchievementsPanelMaxHeight(300,900): 'Expanded plugin panels maximum height — height limit of the panel that opens when you click the summary cards (achievements, activity, etc.), in pixels (default: 600)'
+    - ScreenshotsPanelHeight(300,1000): 'Screenshots panel height — in pixels (default: 500)'
+
+    - "Covers in Grid view"
+    - DuneGridShowUserScore: 'Covers: show personal rating — shows your rating on the cover (default: off)'
+    - DuneGridShowCopySelector: 'Cards: copy selector for duplicate games — lets you choose the source when the game exists in more than one store (DuplicateHider) (default: on)'
+    - GridViewGameCoverShowPlatformBanner: 'Covers: show platform or source banner — banner with the platform/store name or logo on the cover (default: on)'
+    - GridViewGameCoverPreferSourceBanner: 'Covers: prefer store banner on PC games — shows Steam, Epic, etc. instead of PC (Windows) (default: on)'
+    - DuneManualGamesPreferPlatformBanner: 'Manual games: prefer platform banner — for games added by hand in Playnite, shows the platform instead of the source (default: on)'
+    - GridViewPlatformBannerHeight(20,64): 'Covers: platform banner height — in pixels (default: 32)'
+    - GridViewGameCoverShowFavorite: 'Covers: show favorite icon — star on favorite games (default: on)'
+    - GridViewGameCoverUseRoundedCorners: 'Covers: use rounded corners — rounds the corners of the covers (default: on)'
+    - GridViewGameCoverShowShineAnimation: 'Covers: shine on hover — shine animation when the cursor passes over (default: off)'
+    - GridViewGameCoverShowHighlightBorder: 'Covers: highlight the selected game border — outline on the chosen game cover (default: on)'
+    - GridViewGameCoverShowCompletionStatus: 'Covers: show completion status — badge with the status (Playing, Completed, etc.) (default: visible)'
+    - GridViewGameCoverShowPlayedTime: 'Covers: show play time — hours played on the cover (default: visible)'

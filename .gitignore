@@ -3,6 +3,29 @@
 /release/
 /scripts/
 *.pthm
+*.7z
+
+# Local-only helper scripts (kept on disk, excluded from GitHub)
+/build.bat
+/package.bat
+/package.ps1
+/release-notes.bat
+/release-notes.ps1
+/GUIA-DUNE-YGP.md
+/Screenshots/README.txt
+
+# Upstream Dune Rev files excluded from this fork on GitHub
+/MaterialExtension/
+/Manifest/
+/docs/
+/CHANGELOG.md
+/tools/*.ps1
+/tools/*.psm1
+/tools/*.psd1
+/tools/*.xml
+/tools/README.md
+/tools/material-lab/
+/tools/material-tests/
 
 # MSBuild / Visual Studio
 /Source/bin/
@@ -30,20 +53,16 @@ Desktop.ini
 # Temporary and backup files
 /.local-archive/
 *.bak
+*.bak*
 *.tmp
 *.temp
 *~
 
 # Local tooling
+/.agents/
 /.kilo/
 /.dotnet/
 /packages/
 TestResults/
 _ReSharper*/
-
-# Local conversation attachments
 /.codex-remote-attachments/
-
-# Published release notes are source, not build output.
-!/docs/releases/
-!/docs/releases/*.md

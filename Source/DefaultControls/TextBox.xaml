@@ -53,9 +53,22 @@
         </Style.Triggers>
     </Style>
 
-    <!-- The top search box shares the input surface and focus feedback. -->
+    <!-- Top search box sits inside TopPanelSearchBox's rounded PillBg, so omit the base bottom stroke. -->
     <Style x:Key="SearchTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
         <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <Grid>
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                      HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
     <!--@FilterPanel-->
     <Style x:Key="SearchSmallTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">

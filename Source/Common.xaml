@@ -31,6 +31,20 @@
     <!-- English fallback; Playnite loads localized overrides from Localization/. -->
     <sys:String x:Key="LOCDuneAchievements">Achievements</sys:String>
     <sys:String x:Key="LOCDuneLatestAchievement">Latest unlock</sys:String>
+    <sys:String x:Key="LOCDuneAchievementLocked">Locked</sys:String>
+    <sys:String x:Key="LOCDuneAchievementRarity">Global unlock rate (lower is rarer)</sys:String>
+    <sys:String x:Key="LOCDuneSync">Sync</sys:String>
+    <sys:String x:Key="LOCDuneSyncIgnored">Ignored</sys:String>
+    <sys:String x:Key="LOCDuneSyncDone">Synced</sys:String>
+    <sys:String x:Key="LOCDuneSyncWaiting">Waiting to send</sys:String>
+    <sys:String x:Key="LOCDuneSyncLinked">Linked</sys:String>
+    <sys:String x:Key="LOCDuneSyncNotLinked">Not linked</sys:String>
+    <sys:String x:Key="LOCDuneSyncQueue">in queue</sys:String>
+    <sys:String x:Key="LOCDuneSyncAccount">Account</sys:String>
+    <sys:String x:Key="LOCDuneSyncSentTime">Time sent</sys:String>
+    <sys:String x:Key="LOCDuneSyncGameTitle">Game on Backloggd</sys:String>
+    <sys:String x:Key="LOCDuneSyncQueueGame">Queue (this game)</sys:String>
+    <sys:String x:Key="LOCDuneSyncQueueTotal">Queue (all games)</sys:String>
     <sys:String x:Key="LOCDuneSystemRequirements">System requirements</sys:String>
     <sys:String x:Key="LOCDuneRequirementsReady">View requirements</sys:String>
     <sys:String x:Key="LOCDuneMainStory">Main story estimate &#x00B7; HowLongToBeat</sys:String>
