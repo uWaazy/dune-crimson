@@ -1,0 +1,13 @@
+AddonId: DuneYGP_7d9ba911-0d5b-4958-9dbd-f7f44a456e00
+Packages:
+  - Version: 2.4.0
+    RequiredApiVersion: 2.10.0
+    ReleaseDate: 2026-11-29
+    PackageUrl: https://github.com/uWaazy/dune-crimson/releases/download/v2.4.0/DuneYGP_7d9ba911-0d5b-4958-9dbd-f7f44a456e00_2_4_0.pthm
+    Changelog:
+      - Added 3 standalone theme variants (Dark, GTA 6 Vice, Light) with custom palette-matched gamepad icons.
+      - Replaced external material plugin dependency with 100% native WPF glass blur configurable in ThemeModifier.
+      - Added a floating auto-hide bottom dock when Playnite's sidebar is set to Top or Bottom.
+      - Added dedicated Sync panel for YGP Playtime Sync and Backloggd Sync, and SuccessStory achievements panel.
+      - Added Portuguese (pt_BR) and Spanish (es_ES) localizations.
+      - Fixed search box bottom stroke, tab scroll jumps, and HowLongToBeat expansion spacing.

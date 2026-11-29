@@ -1,0 +1,34 @@
+AddonId: DuneYGP_7d9ba911-0d5b-4958-9dbd-f7f44a456e00
+Type: ThemeDesktop
+InstallerManifestUrl: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Manifest/Installer_Manifest.yaml
+Name: Dune Crimson
+Author: uWaazy
+SourceUrl: https://github.com/uWaazy/dune-crimson
+ShortDescription: Modern Fluent-inspired Desktop theme with native WPF blur, floating bottom dock, SuccessStory & YGP/Backloggd Sync panels.
+Description: >-
+    Dune Crimson is a Playnite Desktop theme forked from Dune Rev (originally Dune),
+    featuring a dark obsidian and crimson palette inspired by Your Gamer Profile,
+    100% native WPF glass blur (no external material plugin required), a floating
+    auto-hide bottom dock when the sidebar is set to Top or Bottom, custom gamepad
+    icons, SuccessStory achievements panel, and a dedicated Sync status card for
+    YGP Playtime Sync and Backloggd Sync.
+Tags: ["Theme", "Fluent", "Dark", "Desktop"]
+IconUrl: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Source/Images/applogo.png
+Links:
+    GitHub: https://github.com/uWaazy/dune-crimson
+    Issues Tracker: https://github.com/uWaazy/dune-crimson/issues
+    Dune Rev (upstream): https://github.com/hugsyf/dune-rev
+    Original Dune: https://github.com/sakasakiking/Dune
+Screenshots:
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-dark.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-dark.png
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-details.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-details.png
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-grid.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-grid.png
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-hltb.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/dark-hltb.png
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-vice.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-vice.png
+    - Thumbnail: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-light.png
+      Image: https://raw.githubusercontent.com/uWaazy/dune-crimson/main/Screenshots/showcase-light.png
