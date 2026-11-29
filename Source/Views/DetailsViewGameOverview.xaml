@@ -46,7 +46,7 @@
                                         </RowDefinition>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
 
                                     <Grid Margin="{DynamicResource DuneSectionBottomMargin}" Grid.ColumnSpan="2" Grid.Row="0">
