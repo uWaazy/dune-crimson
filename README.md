@@ -5,6 +5,8 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
+![Dune Crimson Showcase — Dark, GTA 6 Vice & Light](Screenshots/preview-showcase.gif)
+
 **Dune Crimson** is a modern Desktop theme pack for **Playnite**, forked from [Dune Rev](https://github.com/hugsyf/dune-rev) (originally [Dune](https://github.com/sakasakiking/Dune)). It brings **3 standalone theme variants** (**Dark**, **GTA 6 Vice**, and **Light**), native WPF glass blur with zero external material plugins, a floating auto-hide bottom dock, custom palette-matched gamepad icons, and first-class integration with my Playnite plugins ([YGP Playtime Sync](https://github.com/uWaazy/ygp-sync-playnite) and [Backloggd Sync](https://github.com/uWaazy/backloggd-sync-playnite)).
 
 ---
