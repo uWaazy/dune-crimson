@@ -17,7 +17,8 @@
 # Upstream Dune Rev files excluded from this fork on GitHub
 /MaterialExtension/
 /Manifest/
-/docs/
+/docs/releases/v2.3.1.md
+/docs/releases/v2.4.0-preview.1.md
 /CHANGELOG.md
 /tools/*.ps1
 /tools/*.psm1
@@ -66,3 +67,7 @@ Desktop.ini
 TestResults/
 _ReSharper*/
 /.codex-remote-attachments/
+
+# Keep our release notes tracked despite [Rr]elease*/ rule above
+!/docs/releases/
+!/docs/releases/v2.4.0.md
