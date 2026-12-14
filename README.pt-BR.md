@@ -76,7 +76,7 @@ Todas as extensões são opcionais — cartões, abas e painéis ficam ocultos a
 |---|---|---|
 | Sincronização com Your Gamer Profile | **YGP Playtime Sync** | [uWaazy/ygp-sync-playnite](https://github.com/uWaazy/ygp-sync-playnite) |
 | Sincronização com Backloggd | **Backloggd Sync** | [uWaazy/backloggd-sync-playnite](https://github.com/uWaazy/backloggd-sync-playnite) |
-| Painel de conquistas (desbloqueadas primeiro, depois mais raras) | **SuccessStory** | [Lacro59/playnite-successstory-plugin](https://github.com/Lacro59/playnite-successstory-plugin) |
+| Painel de conquistas (desbloqueadas primeiro, depois mais próximas de 100%, clique para abrir) | **SuccessStory** | [Lacro59/playnite-successstory-plugin](https://github.com/Lacro59/playnite-successstory-plugin) |
 | Cartão de resumo de conquistas | **Playnite Achievements** | [Add-ons do Playnite](https://playnite.link/addons.html) |
 | Histórico de sessões e gráficos de desempenho | **GameActivity** | [Lacro59/playnite-gameactivity-plugin](https://github.com/Lacro59/playnite-gameactivity-plugin) |
 | Tempo estimado para zerar | **HowLongToBeat** | [Lacro59/playnite-howlongtobeat-plugin](https://github.com/Lacro59/playnite-howlongtobeat-plugin) |

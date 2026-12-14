@@ -1270,7 +1270,7 @@
                                             </Style>
                                         </StackPanel.Style>
 
-                                        <!--SuccessStory Achievements Panel: unlocked first (newest unlock first), then locked by global rarity (rarest first). Requires "Enable custom theme integration" in SuccessStory settings.-->
+                                        <!--SuccessStory Achievements Panel: unlocked first (newest unlock first), then locked by global percentage (closest to 100% first). Requires "Enable custom theme integration" in SuccessStory settings.-->
                                         <Grid x:Name="DuneSuccessStoryPanel" ClipToBounds="True" VerticalAlignment="Top" Margin="{DynamicResource DuneSectionBottomMargin}" Tag="{PluginSettings Plugin=SuccessStory, Path=ListAchievements}">
                                             <Grid.Resources>
                                                 <!-- Bridge plugin data through the visual root, as the DLC list does: direct PluginSettings expressions on template resources are not shareable. -->
@@ -1278,7 +1278,7 @@
                                                     <CollectionViewSource.SortDescriptions>
                                                         <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="IsUnlock" Direction="Descending" />
                                                         <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="DateUnlocked" Direction="Descending" />
-                                                        <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="Percent" Direction="Ascending" />
+                                                        <scm:SortDescription xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase" PropertyName="Percent" Direction="Descending" />
                                                     </CollectionViewSource.SortDescriptions>
                                                 </CollectionViewSource>
                                             </Grid.Resources>
@@ -1359,20 +1359,36 @@
                                                     <ContentControl x:Name="SuccessStory_PluginButton" Grid.Column="0" Grid.ColumnSpan="2" Panel.ZIndex="10" Opacity="0.01" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ToolTip="{DynamicResource LOCDuneOpenPlugin}" />
                                                 </Grid>
                                                 <ProgressBar Style="{StaticResource DuneSummaryProgress}" Height="4" Margin="0,8,0,0" Minimum="0" Maximum="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue=1}" Value="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue=0}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource ControlBackgroundBrush}" IsHitTestVisible="False" />
-                                                <ItemsControl x:Name="DuneSuccessStoryList" Margin="0,8,0,0" ClipToBounds="True" ItemsSource="{Binding Source={StaticResource DuneSuccessStoryAchievements}}" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
+                                                <ItemsControl x:Name="DuneSuccessStoryList"
+                                                              Margin="0,8,0,0"
+                                                              ClipToBounds="True"
+                                                              Focusable="False"
+                                                              Tag="{Binding IsChecked, ElementName=DuneSuccessStoryToggle}"
+                                                              ItemsSource="{Binding Source={StaticResource DuneSuccessStoryAchievements}}"
+                                                              VirtualizingPanel.IsVirtualizing="True"
+                                                              VirtualizingPanel.VirtualizationMode="Recycling"
+                                                              VirtualizingPanel.ScrollUnit="Pixel"
+                                                              VirtualizingPanel.CacheLength="1,1"
+                                                              VirtualizingPanel.CacheLengthUnit="Page"
+                                                              ScrollViewer.CanContentScroll="True">
                                                     <ItemsControl.Style>
                                                         <Style TargetType="ItemsControl">
                                                             <Setter Property="MaxHeight" Value="40" />
+                                                            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding IsChecked, ElementName=DuneSuccessStoryToggle}" Value="True">
                                                                     <Setter Property="MaxHeight" Value="{DynamicResource DuneSuccessStoryPanelMaxHeight}" />
+                                                                    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </ItemsControl.Style>
                                                     <ItemsControl.Template>
                                                         <ControlTemplate TargetType="ItemsControl">
-                                                            <ScrollViewer Focusable="False" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                            <ScrollViewer Focusable="False"
+                                                                          CanContentScroll="True"
+                                                                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                                                          HorizontalScrollBarVisibility="Disabled">
                                                                 <ItemsPresenter />
                                                             </ScrollViewer>
                                                         </ControlTemplate>
@@ -1384,55 +1400,96 @@
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Grid Margin="0,0,8,8" ToolTip="{Binding Description}">
-                                                                <Grid.Style>
-                                                                    <Style TargetType="Grid">
-                                                                        <Setter Property="Opacity" Value="1" />
+                                                            <!-- PART_CustomScButton hooks into SuccessStory's global Button.Click class handler to open the game's achievements view. -->
+                                                            <Button x:Name="PART_CustomScButton"
+                                                                    Focusable="False"
+                                                                    HorizontalContentAlignment="Stretch"
+                                                                    VerticalContentAlignment="Stretch"
+                                                                    Margin="0,0,4,4"
+                                                                    ToolTip="{Binding Description}">
+                                                                <Button.Style>
+                                                                    <Style TargetType="Button">
+                                                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                                                        <Setter Property="Cursor" Value="Arrow" />
+                                                                        <Setter Property="Background" Value="Transparent" />
+                                                                        <Setter Property="BorderThickness" Value="0" />
+                                                                        <Setter Property="Template">
+                                                                            <Setter.Value>
+                                                                                <ControlTemplate TargetType="Button">
+                                                                                    <Border x:Name="ItemBorder"
+                                                                                            Background="{TemplateBinding Background}"
+                                                                                            CornerRadius="6"
+                                                                                            Padding="4,2,6,2"
+                                                                                            SnapsToDevicePixels="True">
+                                                                                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                                                    </Border>
+                                                                                    <ControlTemplate.Triggers>
+                                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                                            <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource ControlOverlayBrush}" />
+                                                                                        </Trigger>
+                                                                                    </ControlTemplate.Triggers>
+                                                                                </ControlTemplate>
+                                                                            </Setter.Value>
+                                                                        </Setter>
                                                                         <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding IsUnlock}" Value="False">
-                                                                                <Setter Property="Opacity" Value="0.55" />
+                                                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                                                                <Setter Property="IsHitTestVisible" Value="True" />
+                                                                                <Setter Property="Cursor" Value="Hand" />
                                                                             </DataTrigger>
                                                                         </Style.Triggers>
                                                                     </Style>
-                                                                </Grid.Style>
-                                                                <Grid.ColumnDefinitions>
-                                                                    <ColumnDefinition Width="40" />
-                                                                    <ColumnDefinition Width="*" />
-                                                                    <ColumnDefinition Width="Auto" />
-                                                                </Grid.ColumnDefinitions>
-                                                                <Border Width="40" Height="40" CornerRadius="4" Background="{DynamicResource ControlBackgroundBrush}">
-                                                                    <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="LowQuality">
-                                                                        <Image.Source>
-                                                                            <PriorityBinding>
-                                                                                <Binding Path="Icon" />
-                                                                                <Binding Path="UrlUnlocked" />
-                                                                            </PriorityBinding>
-                                                                        </Image.Source>
-                                                                    </Image>
-                                                                </Border>
-                                                                <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-                                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
-                                                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0" />
-                                                                </StackPanel>
-                                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                                                    <TextBlock Text="{Binding Percent, StringFormat={}{0:0.#}%}" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource AccentBrush}" ToolTip="{DynamicResource LOCDuneAchievementRarity}" />
-                                                                    <TextBlock FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource TextBrushDarker}" Margin="0,2,0,0">
-                                                                        <TextBlock.Style>
-                                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
-                                                                                <Setter Property="Text" Value="{Binding DateUnlocked, StringFormat={}{0:d}}" />
-                                                                                <Style.Triggers>
-                                                                                    <DataTrigger Binding="{Binding IsUnlock}" Value="False">
-                                                                                        <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
-                                                                                    </DataTrigger>
-                                                                                    <DataTrigger Binding="{Binding DateUnlocked}" Value="{x:Null}">
-                                                                                        <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
-                                                                                    </DataTrigger>
-                                                                                </Style.Triggers>
-                                                                            </Style>
-                                                                        </TextBlock.Style>
-                                                                    </TextBlock>
-                                                                </StackPanel>
-                                                            </Grid>
+                                                                </Button.Style>
+                                                                <Grid>
+                                                                    <Grid.Style>
+                                                                        <Style TargetType="Grid">
+                                                                            <Setter Property="Opacity" Value="1" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsUnlock}" Value="False">
+                                                                                    <Setter Property="Opacity" Value="0.55" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Grid.Style>
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="40" />
+                                                                        <ColumnDefinition Width="*" />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <Border Width="40" Height="40" CornerRadius="4" Background="{DynamicResource ControlBackgroundBrush}" SnapsToDevicePixels="True">
+                                                                        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="LowQuality">
+                                                                            <Image.Source>
+                                                                                <PriorityBinding>
+                                                                                    <Binding Path="Icon" IsAsync="True" FallbackValue="{x:Null}" />
+                                                                                    <Binding Path="UrlUnlocked" IsAsync="True" FallbackValue="{x:Null}" />
+                                                                                </PriorityBinding>
+                                                                            </Image.Source>
+                                                                        </Image>
+                                                                    </Border>
+                                                                    <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                                                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0" />
+                                                                    </StackPanel>
+                                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                                        <TextBlock Text="{Binding Percent, StringFormat={}{0:0.#}%}" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource AccentBrush}" ToolTip="{DynamicResource LOCDuneAchievementRarity}" />
+                                                                        <TextBlock FontSize="12" HorizontalAlignment="Right" Foreground="{DynamicResource TextBrushDarker}" Margin="0,2,0,0">
+                                                                            <TextBlock.Style>
+                                                                                <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                                    <Setter Property="Text" Value="{Binding DateUnlocked, StringFormat={}{0:d}}" />
+                                                                                    <Style.Triggers>
+                                                                                        <DataTrigger Binding="{Binding IsUnlock}" Value="False">
+                                                                                            <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
+                                                                                        </DataTrigger>
+                                                                                        <DataTrigger Binding="{Binding DateUnlocked}" Value="{x:Null}">
+                                                                                            <Setter Property="Text" Value="{DynamicResource LOCDuneAchievementLocked}" />
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </TextBlock.Style>
+                                                                        </TextBlock>
+                                                                    </StackPanel>
+                                                                </Grid>
+                                                            </Button>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>

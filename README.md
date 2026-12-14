@@ -76,7 +76,7 @@ All extensions are optional — cards, tabs, and panels stay hidden automaticall
 |---|---|---|
 | Sync status with Your Gamer Profile | **YGP Playtime Sync** | [uWaazy/ygp-sync-playnite](https://github.com/uWaazy/ygp-sync-playnite) |
 | Sync status with Backloggd | **Backloggd Sync** | [uWaazy/backloggd-sync-playnite](https://github.com/uWaazy/backloggd-sync-playnite) |
-| Achievements panel (unlocked first, then rarest) | **SuccessStory** | [Lacro59/playnite-successstory-plugin](https://github.com/Lacro59/playnite-successstory-plugin) |
+| Achievements panel (unlocked first, then closest to 100%, click to open) | **SuccessStory** | [Lacro59/playnite-successstory-plugin](https://github.com/Lacro59/playnite-successstory-plugin) |
 | Achievements summary card | **Playnite Achievements** | [Playnite Add-ons](https://playnite.link/addons.html) |
 | Session history & performance charts | **GameActivity** | [Lacro59/playnite-gameactivity-plugin](https://github.com/Lacro59/playnite-gameactivity-plugin) |
 | Completion time estimates | **HowLongToBeat** | [Lacro59/playnite-howlongtobeat-plugin](https://github.com/Lacro59/playnite-howlongtobeat-plugin) |

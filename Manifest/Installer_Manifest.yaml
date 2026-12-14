@@ -1,5 +1,13 @@
 AddonId: Dune_Crimson_7d9ba911-0d5b-4958-9dbd-f7f44a456e00
 Packages:
+  - Version: 2.4.1
+    RequiredApiVersion: 2.10.0
+    ReleaseDate: 2026-12-14
+    PackageUrl: https://github.com/uWaazy/dune-crimson/releases/download/v2.4.1/Dune_Crimson_7d9ba911-0d5b-4958-9dbd-f7f44a456e00_2_4_1.pthm
+    Changelog:
+      - Changed locked achievements sort order in the SuccessStory panel so achievements closest to 100% appear first after unlocked ones (works across all SuccessStory providers).
+      - Optimized achievements list scrolling and icon loading with async image binding and tuned UI virtualization to prevent freezes and lag on large achievement lists.
+      - Made expanded achievement rows clickable to open the SuccessStory achievements window directly for the selected game.
   - Version: 2.4.0
     RequiredApiVersion: 2.10.0
     ReleaseDate: 2026-11-29
